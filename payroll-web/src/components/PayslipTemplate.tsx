@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Printer, Building2, User, DollarSign, ArrowDown, ArrowUp, CheckCircle2 } from "lucide-react";
@@ -229,7 +229,7 @@ export default function PayslipTemplate({ employee, payslip, onPrint }: PayslipP
 
           {/* Footer Note */}
           <div className="mt-3 text-center text-[10px] text-gray-400">
-            เอกสารฉบับนี้พิมพ์จากระบบสารสนเทศการเงินและเงินเดือน โรงพยาบาลสามโคก
+            เอกสารฉบับนี้พิมพ์จากโปรแกรมบริหารจัดการเงินเดือนและค่าตอบแทนบุคลากร โรงพยาบาลสามโคก
           </div>
 
         </div>

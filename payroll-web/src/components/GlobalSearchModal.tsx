@@ -74,7 +74,7 @@ const SEARCH_DATABASE: SearchItem[] = [
     href: "/analytics",
     icon: BarChart3,
     color: "text-indigo-600 bg-indigo-50 border-indigo-200",
-    roles: ["Admin", "Executive", "HR"],
+    roles: ["Admin", "Executive"],
     keywords: ["แดชบอร์ด", "analytics", "วิเคราะห์", "กราฟ", "ผู้บริหาร", "ค่าใช้จ่าย", "สถิติ", "chart", "drilldown"]
   },
   {
@@ -85,7 +85,7 @@ const SEARCH_DATABASE: SearchItem[] = [
     href: "/reports",
     icon: FileSpreadsheet,
     color: "text-amber-600 bg-amber-50 border-amber-200",
-    roles: ["Admin", "Executive", "HR"],
+    roles: ["Admin", "Executive"],
     keywords: ["รายงาน", "report", "reports", "excel", "ส่งออก", "export", "ธนาคาร", "สรรพากร", "ประกันสังคม", "กบข", "ภาษีหัก ณ ที่จ่าย"]
   },
   {
@@ -96,7 +96,7 @@ const SEARCH_DATABASE: SearchItem[] = [
     href: "/payroll",
     icon: Calculator,
     color: "text-blue-600 bg-blue-50 border-blue-200",
-    roles: ["Admin", "HR"],
+    roles: ["Admin", "HR", "Executive"],
     keywords: ["ประมวลผลเงินเดือน", "payroll", "คำนวณเงินเดือน", "รอบเงินเดือน", "งวดเงินเดือน", "อนุมัติเงินเดือน", "ot", "ค่าเวร"]
   },
   {
@@ -184,7 +184,7 @@ const SEARCH_DATABASE: SearchItem[] = [
     href: "/audit-logs",
     icon: ScrollText,
     color: "text-rose-600 bg-rose-50 border-rose-200",
-    roles: ["Admin", "Executive"],
+    roles: ["Admin"],
     keywords: ["ประวัติ", "audit", "log", "logs", "ประวัติการใช้งาน", "ตรวจสอบ", "กิจกรรม", "ย้อนหลัง", "diff"]
   },
   {
@@ -241,7 +241,7 @@ const SEARCH_DATABASE: SearchItem[] = [
     href: "/reports",
     icon: Download,
     color: "text-green-600 bg-green-50 border-green-200",
-    roles: ["Admin", "Executive", "HR"],
+    roles: ["Admin", "Executive"],
     keywords: ["ส่งออก excel", "export excel", "รายงาน excel", "ดาวน์โหลดรายงาน"]
   }
 ];

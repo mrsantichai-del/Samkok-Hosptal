@@ -13,7 +13,7 @@ import type { Response } from 'express';
 @Controller('payroll')
 export class PayrollController {
 
-  @Roles('System Administrator', 'Finance Officer', 'Executive')
+  @Roles('Executive', 'System Administrator')
   @Patch(':id/approve')
   @ApiOperation({ summary: 'Approve a payroll record' })
   approvePayrollLegacy(@Param('id') id: string, @Req() req: any) {

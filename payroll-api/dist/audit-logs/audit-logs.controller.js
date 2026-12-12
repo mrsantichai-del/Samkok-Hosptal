@@ -47,7 +47,7 @@ let AuditLogsController = class AuditLogsController {
 exports.AuditLogsController = AuditLogsController;
 __decorate([
     (0, common_1.Get)(),
-    (0, roles_decorator_1.Roles)('Admin', 'System Administrator', 'Executive'),
+    (0, roles_decorator_1.Roles)('Admin', 'System Administrator'),
     __param(0, (0, common_1.Query)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [audit_logs_service_1.AuditQueryDto]),
@@ -55,7 +55,7 @@ __decorate([
 ], AuditLogsController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)('stats'),
-    (0, roles_decorator_1.Roles)('Admin', 'System Administrator', 'Executive'),
+    (0, roles_decorator_1.Roles)('Admin', 'System Administrator'),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)

@@ -691,7 +691,7 @@ export default function PayrollDetailPage() {
      return sum;
   };
 
-  const isEditable = record?.status === 'DRAFT';
+  const isEditable = record?.status === 'DRAFT' && Boolean(isFinanceOrAdmin);
 
   const renderStatusBadge = () => {
     if (!record) return null;
@@ -758,7 +758,7 @@ export default function PayrollDetailPage() {
             </Button>
           )}
 
-          {record?.status === 'DRAFT' && (
+          {record?.status === 'DRAFT' && isFinanceOrAdmin && (
             <Button 
               className="h-8 text-xs bg-amber-600 hover:bg-amber-700 text-white font-medium shadow-sm"
               onClick={handleRequestApproval}
@@ -780,7 +780,7 @@ export default function PayrollDetailPage() {
             </Button>
           )}
 
-          {record?.status === 'APPROVED' && (
+          {record?.status === 'APPROVED' && isFinanceOrAdmin && (
             <Button 
               variant="outline"
               className="h-8 text-xs border-amber-400 text-amber-900 bg-amber-50 hover:bg-amber-100 hover:text-amber-950 font-medium shadow-sm"
@@ -810,7 +810,7 @@ export default function PayrollDetailPage() {
             <Download className="mr-1 h-3 w-3" /> {isExportingExcel ? "กำลังส่งออก..." : "Export Excel"}
           </Button>
 
-          {record && record.status !== 'APPROVED' && record.status !== 'PAID' && (
+          {record && isFinanceOrAdmin && record.status !== 'APPROVED' && record.status !== 'PAID' && (
             <Button 
               variant="outline"
               className="h-8 text-xs border-red-300 text-red-700 bg-red-50 hover:bg-red-100 hover:text-red-800"

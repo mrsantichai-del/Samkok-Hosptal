@@ -124,7 +124,7 @@ export default function DashboardHome() {
     if (isAdmin) return true;
     return userRoles.some(r => {
       const s = String(r || '').toLowerCase();
-      return s.includes('hr') || s.includes('บุคคล') || s.includes('การเงิน');
+      return s.includes('finance') || s.includes('hr') || s.includes('บุคคล') || s.includes('การเงิน');
     });
   }, [userRoles, isAdmin]);
 
@@ -171,7 +171,7 @@ export default function DashboardHome() {
         hoverBorder: "hover:border-blue-400 hover:shadow-blue-50",
         badge: "bg-blue-100 text-blue-800"
       },
-      roles: ['Admin', 'Executive', 'HR']
+      roles: ['Admin', 'Executive']
     },
     {
       title: "ศูนย์รวมรายงาน (Reports)",
@@ -187,7 +187,7 @@ export default function DashboardHome() {
         hoverBorder: "hover:border-teal-400 hover:shadow-teal-50",
         badge: "bg-teal-100 text-teal-800"
       },
-      roles: ['Admin', 'Executive', 'HR']
+      roles: ['Admin', 'Executive']
     },
 
     // หมวด 3: การประมวลผลและทะเบียนประวัติ
@@ -205,7 +205,7 @@ export default function DashboardHome() {
         hoverBorder: "hover:border-indigo-400 hover:shadow-indigo-50",
         badge: "bg-indigo-100 text-indigo-800"
       },
-      roles: ['Admin', 'HR']
+      roles: ['Admin', 'HR', 'Executive']
     },
     {
       title: "ทะเบียนประวัติพนักงาน (Employees)",
@@ -337,7 +337,7 @@ export default function DashboardHome() {
         hoverBorder: "hover:border-amber-400 hover:shadow-amber-50",
         badge: "bg-amber-100 text-amber-800"
       },
-      roles: ['Admin', 'Executive']
+      roles: ['Admin']
     },
     {
       title: "ตั้งค่าระบบ (Settings)",

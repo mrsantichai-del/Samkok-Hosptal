@@ -10,13 +10,13 @@ export class AuditLogsController {
   constructor(private readonly auditLogsService: AuditLogsService) {}
 
   @Get()
-  @Roles('Admin', 'System Administrator', 'Executive')
+  @Roles('Admin', 'System Administrator')
   findAll(@Query() query: AuditQueryDto) {
     return this.auditLogsService.findAll(query);
   }
 
   @Get('stats')
-  @Roles('Admin', 'System Administrator', 'Executive')
+  @Roles('Admin', 'System Administrator')
   getStats() {
     return this.auditLogsService.getStats();
   }

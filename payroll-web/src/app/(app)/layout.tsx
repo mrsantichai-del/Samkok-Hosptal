@@ -107,7 +107,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     if (isAdmin) return true;
     return userRoles.some(r => {
       const s = String(r || '').toLowerCase();
-      return s.includes('hr') || s.includes('บุคคล') || s.includes('การเงิน');
+      return s.includes('finance') || s.includes('hr') || s.includes('บุคคล') || s.includes('การเงิน');
     });
   }, [userRoles, isAdmin]);
 
@@ -131,14 +131,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     {
       groupName: "การวิเคราะห์และรายงาน",
       items: [
-        { name: "แดชบอร์ดผู้บริหาร", href: "/analytics", icon: BarChart3, roles: ['Admin', 'Executive', 'HR'] },
-        { name: "ศูนย์รวมรายงาน", href: "/reports", icon: FileSpreadsheet, roles: ['Admin', 'Executive', 'HR'] },
+        { name: "แดชบอร์ดผู้บริหาร", href: "/analytics", icon: BarChart3, roles: ['Admin', 'Executive'] },
+        { name: "ศูนย์รวมรายงาน", href: "/reports", icon: FileSpreadsheet, roles: ['Admin', 'Executive'] },
       ]
     },
     {
       groupName: "ระบบงานบุคคลและการเงิน",
       items: [
-        { name: "ประมวลผลเงินเดือน", href: "/payroll", icon: Calculator, roles: ['Admin', 'HR'] },
+        { name: "ประมวลผลเงินเดือน", href: "/payroll", icon: Calculator, roles: ['Admin', 'HR', 'Executive'] },
         { name: "ทะเบียนประวัติพนักงาน", href: "/employees", icon: Contact, roles: ['Admin', 'HR'] },
       ]
     },
@@ -156,7 +156,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       items: [
         { name: "จัดการบัญชีผู้ใช้งาน", href: "/users", icon: UserCog, roles: ['Admin'] },
         { name: "กลุ่มผู้ใช้งานและกำหนดสิทธิ์", href: "/roles", icon: ShieldAlert, roles: ['Admin'] },
-        { name: "ประวัติการใช้งาน (Audit Logs)", href: "/audit-logs", icon: ScrollText, roles: ['Admin', 'Executive'] },
+        { name: "ประวัติการใช้งาน (Audit Logs)", href: "/audit-logs", icon: ScrollText, roles: ['Admin'] },
         { name: "ตั้งค่าระบบ", href: "/settings", icon: Settings2, roles: ['Admin'] },
       ]
     }

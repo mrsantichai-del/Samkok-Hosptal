@@ -25,21 +25,21 @@ export class SettingsController {
 
   // 2. Update Hospital Master Settings
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('System Administrator', 'Admin', 'HR', 'Finance Officer')
+  @Roles('System Administrator', 'Admin')
   @Put('hospital')
   updateHospitalSettings(@Body() data: Partial<HospitalSettings>) {
     return this.settingsService.updateHospitalSettings(data);
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('System Administrator', 'Admin', 'HR', 'Finance Officer')
+  @Roles('System Administrator', 'Admin')
   @Post('hospital')
   updateHospitalSettingsPost(@Body() data: Partial<HospitalSettings>) {
     return this.settingsService.updateHospitalSettings(data);
   }
   
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('System Administrator', 'Admin', 'HR', 'Finance Officer')
+  @Roles('System Administrator', 'Admin')
   @Post('upload-logo')
   @UseInterceptors(FileInterceptor('file'))
   async uploadLogo(@UploadedFile() file: Express.Multer.File) {
@@ -60,7 +60,7 @@ export class SettingsController {
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)
-  @Roles('System Administrator', 'Admin', 'HR', 'Finance Officer')
+  @Roles('System Administrator', 'Admin')
   @Post('upload-signature')
   @UseInterceptors(FileInterceptor('file'))
   async uploadSignature(@UploadedFile() file: Express.Multer.File) {

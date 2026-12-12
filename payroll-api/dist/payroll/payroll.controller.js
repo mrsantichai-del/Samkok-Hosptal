@@ -87,7 +87,7 @@ let PayrollController = class PayrollController {
 };
 exports.PayrollController = PayrollController;
 __decorate([
-    (0, roles_decorator_1.Roles)('System Administrator', 'Finance Officer', 'Executive'),
+    (0, roles_decorator_1.Roles)('Executive', 'System Administrator'),
     (0, common_1.Patch)(':id/approve'),
     (0, swagger_1.ApiOperation)({ summary: 'Approve a payroll record' }),
     __param(0, (0, common_1.Param)('id')),

@@ -94,7 +94,7 @@ __decorate([
 ], SettingsController.prototype, "getHospitalSettings", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
-    (0, roles_decorator_1.Roles)('System Administrator', 'Admin', 'HR', 'Finance Officer'),
+    (0, roles_decorator_1.Roles)('System Administrator', 'Admin'),
     (0, common_1.Put)('hospital'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
@@ -103,7 +103,7 @@ __decorate([
 ], SettingsController.prototype, "updateHospitalSettings", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
-    (0, roles_decorator_1.Roles)('System Administrator', 'Admin', 'HR', 'Finance Officer'),
+    (0, roles_decorator_1.Roles)('System Administrator', 'Admin'),
     (0, common_1.Post)('hospital'),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
@@ -112,7 +112,7 @@ __decorate([
 ], SettingsController.prototype, "updateHospitalSettingsPost", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
-    (0, roles_decorator_1.Roles)('System Administrator', 'Admin', 'HR', 'Finance Officer'),
+    (0, roles_decorator_1.Roles)('System Administrator', 'Admin'),
     (0, common_1.Post)('upload-logo'),
     (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('file')),
     __param(0, (0, common_1.UploadedFile)()),
@@ -122,7 +122,7 @@ __decorate([
 ], SettingsController.prototype, "uploadLogo", null);
 __decorate([
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
-    (0, roles_decorator_1.Roles)('System Administrator', 'Admin', 'HR', 'Finance Officer'),
+    (0, roles_decorator_1.Roles)('System Administrator', 'Admin'),
     (0, common_1.Post)('upload-signature'),
     (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('file')),
     __param(0, (0, common_1.UploadedFile)()),

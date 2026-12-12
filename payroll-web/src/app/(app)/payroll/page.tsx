@@ -3,6 +3,7 @@ import { API_URL } from "@/lib/config";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Cookies from "js-cookie";
+import { jwtDecode } from "jwt-decode";
 import { useRouter } from "next/navigation";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
@@ -25,6 +26,7 @@ import { showSuccess, showError, showConfirm } from "@/lib/swal";
 export default function PayrollPage() {
   const [records, setRecords] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [canManagePayroll, setCanManagePayroll] = useState(false);
   
   // Dialog State for Process
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -78,6 +80,20 @@ export default function PayrollPage() {
   };
 
   useEffect(() => {
+    const token = Cookies.get("token");
+    if (token) {
+      try {
+        const decoded: any = jwtDecode(token);
+        const roles: string[] = Array.isArray(decoded?.roles) ? decoded.roles : [];
+        const allowed = roles.some((r) => {
+          const s = String(r || "").toLowerCase();
+          return s.includes("admin") || s.includes("finance") || s.includes("hr") || s.includes("การเงิน") || s.includes("บุคคล");
+        });
+        setCanManagePayroll(allowed);
+      } catch {
+        setCanManagePayroll(false);
+      }
+    }
     fetchRecords();
   }, []);
 
@@ -197,9 +213,11 @@ export default function PayrollPage() {
           <h1 className="text-2xl font-bold">ประมวลผลเงินเดือน</h1>
           <p className="text-gray-500 text-sm mt-1">จัดการรอบและงวดการจ่ายเงินเดือนประจำเดือน (รองรับหลายงวดต่อเดือน)</p>
         </div>
-        <Button className="bg-[#1877f2] hover:bg-[#166fe5] shadow-sm font-medium" onClick={() => setIsDialogOpen(true)}>
-          <Calculator className="mr-2 h-4 w-4" /> เริ่มประมวลผลรอบใหม่
-        </Button>
+        {canManagePayroll && (
+          <Button className="bg-[#1877f2] hover:bg-[#166fe5] shadow-sm font-medium" onClick={() => setIsDialogOpen(true)}>
+            <Calculator className="mr-2 h-4 w-4" /> เริ่มประมวลผลรอบใหม่
+          </Button>
+        )}
       </div>
 
       <Card className="border-none shadow-sm rounded-lg overflow-hidden bg-white">
@@ -250,7 +268,7 @@ export default function PayrollPage() {
                         <Button variant="outline" size="sm" className="text-blue-600 hover:text-blue-800 hover:bg-blue-50 border-blue-200" onClick={() => router.push(`/payroll/${rec.id}`)}>
                           <Eye className="h-4 w-4 mr-1" /> ดูรายละเอียด
                         </Button>
-                        {rec.status !== 'APPROVED' && rec.status !== 'PAID' && (
+                        {canManagePayroll && rec.status !== 'APPROVED' && rec.status !== 'PAID' && (
                           <Button 
                             variant="outline" 
                             size="sm" 
